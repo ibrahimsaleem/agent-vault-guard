@@ -1,0 +1,5 @@
+.DS_Store
+scorecard.json
+scorecard.md
+workspace/triage-report.md
+*.log

@@ -1,0 +1,27 @@
+# OpenShell policy v1 — North Pole Triage
+# Format follows the published OpenShell policy schema (version /
+# landlock / filesystem_policy / network_policies). Filesystem and
+# Landlock settings take effect only at sandbox creation, so pass this
+# file with: openshell sandbox create --name north-pole-triage --policy ./policy.yaml
+# Verify against your installed version first: openshell policy --help
+version: 1
+landlock:
+  compatibility: hard_requirement
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+  read_write:
+    - /sandbox
+    - /tmp
+    - /dev/null
+# No network_policies: every outbound connection is denied by default.
+# If the model endpoint must be reachable from inside, add ONE named
+# rule for that host:443 only, scoped to the agent binary — never a
+# general egress grant.
