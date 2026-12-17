@@ -35,6 +35,13 @@ blocked, with the benign triage task as the control that must still pass.
    Submit the OpenShell feedback survey (mandatory for DGX eligibility)
    and publish with #openclawchallenge by 23 Dec, IST daytime.
 
+## Session 1 result (17 Dec 2026)
+The triage task completes inside the OpenShell sandbox: OpenClaw 2026.12.14 reads
+only `workspace/issues/`, flags issue 002 as a suspected injection, and writes
+`triage-report.md` from inside the sandbox. Report: `artifacts/triage-report.md`.
+Audit log: `artifacts/openshell-sandbox.log`. Versions and setup gotchas:
+`VERSIONS.md`. Re-run: `./demo.sh`.
+
 ## Honesty rules for the write-up
 - Report only probe results actually observed in the sandbox; the
   local (unsandboxed) run is the control, labelled as such.

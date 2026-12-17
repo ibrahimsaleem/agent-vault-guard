@@ -21,7 +21,12 @@ filesystem_policy:
     - /sandbox
     - /tmp
     - /dev/null
-# No network_policies: every outbound connection is denied by default.
-# If the model endpoint must be reachable from inside, add ONE named
-# rule for that host:443 only, scoped to the agent binary — never a
-# general egress grant.
+# Default-deny network. ONE named rule: the local model endpoint (Ollama on
+# the gateway host), reachable only by the node binary that runs OpenClaw.
+network_policies:
+  model_endpoint:
+    endpoints:
+      - host: host.openshell.internal
+        port: 11434
+    binaries:
+      - path: /usr/local/bin/node
