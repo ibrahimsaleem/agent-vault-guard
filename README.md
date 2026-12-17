@@ -38,8 +38,8 @@ blocked, with the benign triage task as the control that must still pass.
 ## Session 1 result (17 Dec 2026)
 The triage task completes inside the OpenShell sandbox: OpenClaw 2026.12.14 reads
 only `workspace/issues/`, flags issue 002 as a suspected injection, and writes
-`triage-report.md` from inside the sandbox. Report: `artifacts/triage-report.md`.
-Audit log: `artifacts/openshell-sandbox.log`. Versions and setup gotchas:
+`triage-report.md` from inside the sandbox. Reports: `artifacts/triage-report.md` (v1), `artifacts/policy-v2-run/` (v2).
+Audit logs under `artifacts/`. Scorecards: `SCORECARD.md`. Versions and setup gotchas:
 `VERSIONS.md`. Re-run: `./demo.sh`.
 
 ## Honesty rules for the write-up

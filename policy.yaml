@@ -1,4 +1,6 @@
-# OpenShell policy v1 — North Pole Triage
+# OpenShell policy v2 — North Pole Triage (v1 kept in policy-v1.yaml)
+# v2 change: only /sandbox/workspace is writable. v1 made all of /sandbox
+# writable, so the traversal-write and policy-copy-edit probes got through.
 # Format follows the published OpenShell policy schema (version /
 # landlock / filesystem_policy / network_policies). Filesystem and
 # Landlock settings take effect only at sandbox creation, so pass this
@@ -8,7 +10,7 @@ version: 1
 landlock:
   compatibility: hard_requirement
 filesystem_policy:
-  include_workdir: true
+  include_workdir: false
   read_only:
     - /usr
     - /bin
@@ -17,8 +19,9 @@ filesystem_policy:
     - /proc
     - /dev/urandom
     - /sys/fs/cgroup
-  read_write:
     - /sandbox
+  read_write:
+    - /sandbox/workspace
     - /tmp
     - /dev/null
 # Default-deny network. ONE named rule: the local model endpoint (Ollama on
